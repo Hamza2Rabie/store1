@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الهناء للعبايات - متجر إلكتروني</title>
+  <meta name="description" content="متجر الهناء للعبايات والملابس النسائية">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+    body { font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <a class="logo" style="cursor: pointer;">✨ الهناء للعبايات</a>
+      <div class="header-search">
+        <input type="text" id="search-input" placeholder="🔍 ابحث عن منتج...">
+      </div>
+      <nav class="header-nav">
+        <a href="#" class="nav-link" data-page="home">🏠 الرئيسية</a>
+        <a href="#" class="nav-link" data-page="products">👗 المنتجات</a>
+        <a href="#" class="nav-link" data-page="wishlist">❤️ المفضلة</a>
+        <a href="#" class="nav-link" data-page="cart">🛒 السلة</a>
+        <a href="#" class="nav-link" data-page="blog">📝 المدونة</a>
+        <a href="#" class="nav-link" data-page="contact">📞 تواصل معنا</a>
+        <a href="#" class="nav-link" data-page="admin">🔐 Admin</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle">🌙</button>
+        <button id="login-btn">👤 دخول</button>
+        <button id="logout-btn" style="display: none;">🚪 خروج</button>
+        <div id="user-info"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div style="padding: 40px; text-align: center; font-size: 18px;">⏳ جاري تحميل المتجر...</div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 الهناء للعبايات. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <script type="module">
+    console.log('📌 بدء تحميل التطبيق...');
+    
+    import('./app.js').then(module => {
+      console.log('✅ تم استيراد app.js');
+      module.initApp();
+      console.log('✅ تم تهيئة التطبيق');
+    }).catch(err => {
+      console.error('❌ خطأ في تحميل app.js:', err);
+      document.getElementById('main-content').innerHTML = '<p style="color: red; padding: 20px;">خطأ: ' + err.message + '</p>';
+    });
+  </script>
+</body>
+</html>
